@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.polet'
+version = '0.0.1-SNAPSHOT'
+description = 'panoltli'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Starters esenciales
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+    // WebSocket para el Traductor (Visión Artificial)
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+
+    // JavaCV (OpenCV + FFmpeg para detectar movimiento MOG2)
+    implementation 'org.bytedeco:javacv-platform:1.5.14'
+
+    // Google API Client para validar tokens de Google Sign-In + su motor HTTP
+    implementation 'com.google.api-client:google-api-client:1.35.2'
+    implementation 'com.google.http-client:google-http-client-jackson2:1.43.3'
+
+    // JWT (JJWT Libraries 0.12.5 para seguridad con Java 21)
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+    // Lombok para reducir boilerplate
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Driver de Base de Datos (PostgreSQL para Supabase)
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

@@ -1,0 +1,21 @@
+package com.polet.panoltli;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
+
+@SpringBootTest
+@TestPropertySource(properties = {
+        "spring.datasource.url=jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "jwt.secret=9a4f2c8d3b7a1e6f5c8a9d2b3f4e1a6c8d3b7a1e6f5c8a9d2b3f4e1a6c8d3b7a",
+        "spring.mail.host=smtp.test.com"
+})
+class PanoltliApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+}
