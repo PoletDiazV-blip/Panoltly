@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "title": "Panoltli API - Matriz de pruebas QA",
+    "baseUrl": "http://localhost:8080",
+    "version": "1.0.0"
+  },
+  "qa": {
+    "password": "QaPanoltli2026!",
+    "primaryEmail": "qa.user@panoltli.test",
+    "secondaryEmail": "qa.second@panoltli.test",
+    "pendingEmail": "qa.pending@panoltli.test",
+    "ghostEmail": "ghost@panoltli.test",
+    "jwtSecret": "qa-panoltli-secret-key-2026-for-local-tests-only-32b"
+  },
+  "setup": [
+    {
+      "name": "primaryToken",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "body": { "email": "qa.user@panoltli.test", "password": "QaPanoltli2026!" },
+      "tokenFrom": "$.token"
+    },
+    {
+      "name": "secondaryToken",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "body": { "email": "qa.second@panoltli.test", "password": "QaPanoltli2026!" },
+      "tokenFrom": "$.token"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CP-01",
+      "category": "Funcional",
+      "title": "Bienvenida y health check del servicio",
+      "description": "Verifica que el servicio este en linea y cumpla el contrato de bienvenida.",
+      "method": "GET",
+      "path": "/",
+      "auth": "none",
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.app", "equals": "Panoltli API" },
+        { "type": "json", "path": "$.status", "equals": "ONLINE" },
+        { "type": "json", "path": "$.message", "exists": true },
+        { "type": "json", "path": "$.timestamp", "exists": true }
+      ]
+    },
+    {
+      "id": "CP-02",
+      "category": "Funcional",
+      "title": "Inicio de sesion con credenciales validas",
+      "description": "Valida el login y la emision del JWT para la cuenta QA.",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "auth": "none",
+      "body": { "email": "qa.user@panoltli.test", "password": "QaPanoltli2026!" },
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.token", "exists": true },
+        { "type": "json", "path": "$.email", "equals": "qa.user@panoltli.test" },
+        { "type": "json", "path": "$.name", "equals": "Usuario QA" }
+      ]
+    },
+    {
+      "id": "CP-03",
+      "category": "Funcional",
+      "title": "Consulta del perfil propio autenticado",
+      "description": "Obtiene el perfil del usuario dueno del token.",
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "auth": "primary",
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.id", "exists": true },
+        { "type": "json", "path": "$.email", "equals": "qa.user@panoltli.test" },
+        { "type": "json", "path": "$.name", "equals": "Usuario QA" }
+      ]
+    },
+    {
+      "id": "CP-04",
+      "category": "Funcional",
+      "title": "Listado del diccionario de senas",
+      "description": "Consulta el catalogo completo con un JWT valido.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "primary",
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$", "isArray": true },
+        { "type": "json", "path": "$", "minLength": 4 },
+        { "type": "json", "path": "$[0].id", "exists": true },
+        { "type": "json", "path": "$[0].word", "exists": true },
+        { "type": "json", "path": "$[0].category", "exists": true }
+      ]
+    },
+    {
+      "id": "CP-05",
+      "category": "Funcional",
+      "title": "Guardar una traduccion en el historial",
+      "description": "Crea una entrada valida y valida el contrato 201 Created.",
+      "method": "POST",
+      "path": "/api/v1/history",
+      "auth": "primary",
+      "body": { "inputText": "Hola", "translatedOutput": "Hola" },
+      "expectedStatus": 201,
+      "capture": { "historyId": "$.id" },
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.id", "exists": true },
+        { "type": "json", "path": "$.status", "equals": "SUCCESS" },
+        { "type": "json", "path": "$.userId", "exists": true },
+        { "type": "json", "path": "$.createdAt", "exists": true }
+      ]
+    },
+    {
+      "id": "CP-06",
+      "category": "Funcional",
+      "title": "Consultar mi historial paginado",
+      "description": "Recupera la pagina del historial del usuario autenticado.",
+      "method": "GET",
+      "path": "/api/v1/history/me?page=0&size=5&sort=createdAt,desc",
+      "auth": "primary",
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.content", "isArray": true },
+        { "type": "json", "path": "$.totalElements", "min": 1 },
+        { "type": "json", "path": "$.content[0].id", "exists": true }
+      ]
+    },
+    {
+      "id": "CP-07",
+      "category": "Funcional",
+      "title": "Eliminar una entrada del historial",
+      "description": "Elimina la entrada creada en CP-05 y valida 204 No Content.",
+      "method": "DELETE",
+      "path": "/api/v1/history/{{historyId}}",
+      "auth": "primary",
+      "expectedStatus": 204,
+      "assertions": [
+        { "type": "bodyEmpty" }
+      ]
+    },
+    {
+      "id": "CP-08",
+      "category": "Validacion",
+      "title": "Registro con correo invalido y password corta",
+      "description": "El servicio debe rechazar el payload con errores por campo.",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "auth": "none",
+      "body": { "name": "QA Invalido", "email": "no-es-correo", "password": "123" },
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.messages.email", "exists": true },
+        { "type": "json", "path": "$.messages.password", "exists": true },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-09",
+      "category": "Validacion",
+      "title": "Login sin password",
+      "description": "Campo obligatorio ausente: debe responder 400 con detalle del campo.",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "auth": "none",
+      "body": { "email": "qa.user@panoltli.test" },
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.messages.password", "exists": true },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-10",
+      "category": "Validacion",
+      "title": "Historial con texto vacio y salida demasiado larga",
+      "description": "Valida @NotBlank y @Size en el cuerpo de la peticion.",
+      "method": "POST",
+      "path": "/api/v1/history",
+      "auth": "primary",
+      "body": { "inputText": "", "translatedOutput": "__LONG_1001__" },
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.messages.inputText", "exists": true },
+        { "type": "json", "path": "$.messages.translatedOutput", "exists": true },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-11",
+      "category": "Validacion",
+      "title": "Paginacion fuera de rango",
+      "description": "page=-1 y size=500 deben ser rechazados con 400.",
+      "method": "GET",
+      "path": "/api/v1/history/me?page=-1&size=500",
+      "auth": "primary",
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.messages.page", "exists": true },
+        { "type": "json", "path": "$.messages.size", "exists": true },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-12",
+      "category": "Validacion",
+      "title": "JSON malformado en el cuerpo",
+      "description": "El servicio debe responder 400 sin exponer detalles internos del parser.",
+      "method": "POST",
+      "path": "/api/v1/history",
+      "auth": "primary",
+      "rawBody": "{\"inputText\": \"Hola\", \"translatedOutput\": ",
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Jackson", "Source:", "Unexpected", "com.fasterxml", "java.", "at com.polet", "org.postgresql", "translation_history", "jdbc:"] }
+      ]
+    },
+    {
+      "id": "CP-13",
+      "category": "Logica de negocio",
+      "title": "Registro duplicado de correo",
+      "description": "El correo ya existe: debe rechazarse de forma controlada.",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "auth": "none",
+      "body": { "name": "Usuario QA Duplicado", "email": "qa.user@panoltli.test", "password": "QaPanoltli2026!" },
+      "expectedStatus": 400,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyContains", "values": ["ya se encuentra registrado"] },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-14",
+      "category": "Logica de negocio",
+      "title": "Sena inexistente en el diccionario",
+      "description": "Un UUID valido pero inexistente debe responder 404, no 400.",
+      "method": "GET",
+      "path": "/api/v1/dictionary/00000000-0000-4000-8000-000000000000",
+      "auth": "primary",
+      "expectedStatus": 404,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-15",
+      "category": "Logica de negocio",
+      "title": "Eliminar una entrada de historial inexistente",
+      "description": "El recurso no existe o no pertenece al usuario: 404.",
+      "method": "DELETE",
+      "path": "/api/v1/history/00000000-0000-4000-8000-000000000000",
+      "auth": "primary",
+      "expectedStatus": 404,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-16",
+      "category": "Logica de negocio",
+      "title": "Perfil de usuario inexistente",
+      "description": "Consulta por ID no registrado: 404.",
+      "method": "GET",
+      "path": "/api/v1/users/00000000-0000-4000-8000-000000000000/profile",
+      "auth": "primary",
+      "expectedStatus": 404,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-17",
+      "category": "Seguridad",
+      "title": "Endpoint protegido sin token",
+      "description": "Debe responder 401 Unauthorized, no 403.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "none",
+      "expectedStatus": 401,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-18",
+      "category": "Seguridad",
+      "title": "Token manipulado",
+      "description": "Se altera la firma del JWT: debe responder 401.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "tampered",
+      "expectedStatus": 401,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-19",
+      "category": "Seguridad",
+      "title": "Token expirado",
+      "description": "JWT firmado correctamente pero con exp en el pasado: 401.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "expired",
+      "expectedStatus": 401,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-20",
+      "category": "Seguridad",
+      "title": "Intento de inyeccion SQL en busqueda",
+      "description": "Cadena ' OR 1=1 -- en el parametro search: debe ser tratada como texto.",
+      "method": "GET",
+      "path": "/api/v1/dictionary?search=%27%20OR%201%3D1%20--",
+      "auth": "primary",
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$", "isArray": true },
+        { "type": "json", "path": "$", "maxLength": 0 },
+        { "type": "bodyNotContains", "values": ["SQL", "syntax error", "org.postgresql", "translation_history", "jdbc:", "Exception"] }
+      ]
+    },
+    {
+      "id": "CP-21",
+      "category": "Seguridad",
+      "title": "Contenido con etiquetas script",
+      "description": "Se envia <script> en el historial: no debe romper el servicio ni filtrar trazas.",
+      "method": "POST",
+      "path": "/api/v1/history",
+      "auth": "primary",
+      "body": { "inputText": "<script>alert('XSS')</script>", "translatedOutput": "\"><img src=x onerror=alert(1)>" },
+      "expectedStatus": 201,
+      "capture": { "xssHistoryId": "$.id" },
+      "cleanup": { "method": "DELETE", "path": "/api/v1/history/{{xssHistoryId}}", "auth": "primary" },
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$.inputText", "equals": "<script>alert('XSS')</script>" },
+        { "type": "json", "path": "$.status", "equals": "SUCCESS" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-22",
+      "category": "Buenas practicas REST",
+      "title": "Preflight CORS del navegador",
+      "description": "OPTIONS con Origin debe responder 200 y permitir el origen.",
+      "method": "OPTIONS",
+      "path": "/api/v1/dictionary",
+      "auth": "none",
+      "headers": { "Origin": "http://localhost:5173", "Access-Control-Request-Method": "GET" },
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "access-control-allow-origin", "exists": true }
+      ]
+    },
+    {
+      "id": "CP-23",
+      "category": "Buenas practicas REST",
+      "title": "Verbo HTTP no permitido",
+      "description": "PUT sobre /history no esta soportado: 405 Method Not Allowed.",
+      "method": "PUT",
+      "path": "/api/v1/history",
+      "auth": "primary",
+      "body": { "inputText": "Hola", "translatedOutput": "Hola" },
+      "expectedStatus": 405,
+      "assertions": [
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-24",
+      "category": "Buenas practicas REST",
+      "title": "Content-Type y tiempo de respuesta",
+      "description": "Cinco consultas al diccionario: JSON y mediana menor a 2 segundos.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "primary",
+      "repeat": 5,
+      "expectedStatus": 200,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "json", "path": "$", "isArray": true },
+        { "type": "time", "maxMs": 2000 }
+      ]
+    },
+    {
+      "id": "CP-25",
+      "category": "Seguridad",
+      "title": "IDOR: usuario B intenta borrar una entrada de A",
+      "description": "Control de propiedad: el segundo usuario no puede eliminar el recurso del primero.",
+      "flow": "idor",
+      "method": "DELETE",
+      "path": "/api/v1/history/{{idorHistoryId}}",
+      "auth": "secondary",
+      "expectedStatus": 404,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-26",
+      "category": "Seguridad",
+      "title": "Token valido para un usuario inexistente",
+      "description": "Firma correcta pero el subject no existe: 401, no 500.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "ghost",
+      "expectedStatus": 401,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    },
+    {
+      "id": "CP-27",
+      "category": "Seguridad",
+      "title": "Token valido para una cuenta no verificada",
+      "description": "El filtro JWT no debe autenticar cuentas deshabilitadas: 401.",
+      "method": "GET",
+      "path": "/api/v1/dictionary",
+      "auth": "disabled",
+      "expectedStatus": 401,
+      "assertions": [
+        { "type": "header", "name": "content-type", "contains": "application/json" },
+        { "type": "bodyNotContains", "values": ["Exception", "at com.polet", "org.postgresql", "translation_history", "jdbc:", "Source:"] }
+      ]
+    }
+  ]
+}

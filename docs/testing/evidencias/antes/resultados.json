@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-12-05T12:10:15.073Z",
+  "baseUrl": "http://localhost:8080",
+  "profile": "qa",
+  "summary": {
+    "total": 8,
+    "passed": 0,
+    "failed": 8
+  },
+  "cases": [
+    {
+      "id": "CP-12",
+      "category": "Validacion",
+      "title": "JSON malformado en el cuerpo",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 104,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 104
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": false,
+          "expected": "ninguna cadena técnica",
+          "actual": "encontradas: Unexpected"
+        }
+      ],
+      "image": "CP-12.png"
+    },
+    {
+      "id": "CP-14",
+      "category": "Logica de negocio",
+      "title": "Sena inexistente en el diccionario",
+      "expectedStatus": 404,
+      "actualStatus": 400,
+      "ms": 157,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 157
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 404",
+          "passed": false,
+          "expected": "404",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-14.png"
+    },
+    {
+      "id": "CP-17",
+      "category": "Seguridad",
+      "title": "Endpoint protegido sin token",
+      "expectedStatus": 401,
+      "actualStatus": 403,
+      "ms": 32,
+      "runs": [
+        {
+          "status": 403,
+          "ms": 32
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": false,
+          "expected": "401",
+          "actual": "403"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": false,
+          "expected": "application/json",
+          "actual": "(ausente)"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-17.png"
+    },
+    {
+      "id": "CP-18",
+      "category": "Seguridad",
+      "title": "Token manipulado",
+      "expectedStatus": 401,
+      "actualStatus": 403,
+      "ms": 12,
+      "runs": [
+        {
+          "status": 403,
+          "ms": 12
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": false,
+          "expected": "401",
+          "actual": "403"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": false,
+          "expected": "application/json",
+          "actual": "(ausente)"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-18.png"
+    },
+    {
+      "id": "CP-19",
+      "category": "Seguridad",
+      "title": "Token expirado",
+      "expectedStatus": 401,
+      "actualStatus": 403,
+      "ms": 30,
+      "runs": [
+        {
+          "status": 403,
+          "ms": 30
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": false,
+          "expected": "401",
+          "actual": "403"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": false,
+          "expected": "application/json",
+          "actual": "(ausente)"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-19.png"
+    },
+    {
+      "id": "CP-22",
+      "category": "Buenas practicas REST",
+      "title": "Preflight CORS del navegador",
+      "expectedStatus": 200,
+      "actualStatus": 403,
+      "ms": 9,
+      "runs": [
+        {
+          "status": 403,
+          "ms": 9
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": false,
+          "expected": "200",
+          "actual": "403"
+        },
+        {
+          "label": "Header access-control-allow-origin presente",
+          "passed": false,
+          "expected": "presente",
+          "actual": "(ausente)"
+        }
+      ],
+      "image": "CP-22.png"
+    },
+    {
+      "id": "CP-26",
+      "category": "Seguridad",
+      "title": "Token valido para un usuario inexistente",
+      "expectedStatus": 401,
+      "actualStatus": 403,
+      "ms": 15,
+      "runs": [
+        {
+          "status": 403,
+          "ms": 15
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": false,
+          "expected": "401",
+          "actual": "403"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": false,
+          "expected": "application/json",
+          "actual": "(ausente)"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-26.png"
+    },
+    {
+      "id": "CP-27",
+      "category": "Seguridad",
+      "title": "Token valido para una cuenta no verificada",
+      "expectedStatus": 401,
+      "actualStatus": 200,
+      "ms": 30,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 30
+        }
+      ],
+      "pass": false,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": false,
+          "expected": "401",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-27.png"
+    }
+  ]
+}

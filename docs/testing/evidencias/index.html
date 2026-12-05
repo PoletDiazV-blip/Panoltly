@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panoltli API · Evidencias de pruebas QA</title><style>
+  :root { --bg:#0b0e14; --panel:#121820; --border:#223041; --text:#d7e0ea; --muted:#8fa3b8; --green:#3fb950; --red:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px; background: radial-gradient(1200px 500px at 50% -10%, #17222f 0%, var(--bg) 60%); color:var(--text); font-family:"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:1500px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:28px; color:#fff; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .summary { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 26px; }
+  .pill { padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--panel); font-size:13px; color:var(--muted); }
+  .pill b { color:#fff; }
+  .pill.ok { border-color:#1f5a31; } .pill.ok b { color:var(--green); }
+  .pill.ko { border-color:#66201f; } .pill.ko b { color:var(--red); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:18px; }
+  .c { background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:border-color .15s, transform .15s; }
+  .c:hover { border-color:#3a5878; transform:translateY(-2px); }
+  .c .cap { padding:10px 14px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border); }
+  .c .cap .id { font-family:"Cascadia Code",Consolas,monospace; font-weight:700; color:#fff; }
+  .c .cap .t { flex:1; color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tag { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.4px; }
+  .tag.pass { background:#10291a; color:#5ce07f; border:1px solid #1f5a31; }
+  .tag.fail { background:#331314; color:#ff8b84; border:1px solid #66201f; }
+  .tag.cat { background:#1c1426; color:#c9a2ff; border:1px solid #3d2a5c; }
+  .c img { display:block; width:100%; cursor:zoom-in; background:#080c11; }
+  h2.sec { margin:34px 0 14px; font-size:17px; color:#e6eef7; }
+  .note { color:var(--muted); font-size:13px; margin:-4px 0 14px; }
+  footer { margin-top:36px; color:#5f7286; font-size:12px; text-align:center; }
+</style></head>
+<body><div class="wrap">
+  <h1>Panoltli API · Evidencias de pruebas QA</h1>
+  <div class="sub">Servicio bajo prueba: <b>http://localhost:8080</b> · perfil QA local · 2026-12-05T12:21:15.592Z</div>
+  <div class="summary">
+    <span class="pill">Casos <b>27</b></span>
+    <span class="pill ok">PASS <b>27</b></span>
+    <span class="pill ko">FAIL <b>0</b></span>
+  </div>
+  <div class="grid"><div class="c">
+        <div class="cap">
+          <span class="id">CP-01</span>
+          <span class="t">Bienvenida y health check del servicio</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-01.png" alt="CP-01" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-02</span>
+          <span class="t">Inicio de sesion con credenciales validas</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-02.png" alt="CP-02" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-03</span>
+          <span class="t">Consulta del perfil propio autenticado</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-03.png" alt="CP-03" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-04</span>
+          <span class="t">Listado del diccionario de senas</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-04.png" alt="CP-04" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-05</span>
+          <span class="t">Guardar una traduccion en el historial</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-05.png" alt="CP-05" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-06</span>
+          <span class="t">Consultar mi historial paginado</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-06.png" alt="CP-06" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-07</span>
+          <span class="t">Eliminar una entrada del historial</span>
+          <span class="tag cat">Funcional</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-07.png" alt="CP-07" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-08</span>
+          <span class="t">Registro con correo invalido y password corta</span>
+          <span class="tag cat">Validacion</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-08.png" alt="CP-08" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-09</span>
+          <span class="t">Login sin password</span>
+          <span class="tag cat">Validacion</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-09.png" alt="CP-09" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-10</span>
+          <span class="t">Historial con texto vacio y salida demasiado larga</span>
+          <span class="tag cat">Validacion</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-10.png" alt="CP-10" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-11</span>
+          <span class="t">Paginacion fuera de rango</span>
+          <span class="tag cat">Validacion</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-11.png" alt="CP-11" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-12</span>
+          <span class="t">JSON malformado en el cuerpo</span>
+          <span class="tag cat">Validacion</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-12.png" alt="CP-12" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-13</span>
+          <span class="t">Registro duplicado de correo</span>
+          <span class="tag cat">Logica de negocio</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-13.png" alt="CP-13" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-14</span>
+          <span class="t">Sena inexistente en el diccionario</span>
+          <span class="tag cat">Logica de negocio</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-14.png" alt="CP-14" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-15</span>
+          <span class="t">Eliminar una entrada de historial inexistente</span>
+          <span class="tag cat">Logica de negocio</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-15.png" alt="CP-15" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-16</span>
+          <span class="t">Perfil de usuario inexistente</span>
+          <span class="tag cat">Logica de negocio</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-16.png" alt="CP-16" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-17</span>
+          <span class="t">Endpoint protegido sin token</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-17.png" alt="CP-17" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-18</span>
+          <span class="t">Token manipulado</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-18.png" alt="CP-18" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-19</span>
+          <span class="t">Token expirado</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-19.png" alt="CP-19" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-20</span>
+          <span class="t">Intento de inyeccion SQL en busqueda</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-20.png" alt="CP-20" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-21</span>
+          <span class="t">Contenido con etiquetas script</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-21.png" alt="CP-21" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-22</span>
+          <span class="t">Preflight CORS del navegador</span>
+          <span class="tag cat">Buenas practicas REST</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-22.png" alt="CP-22" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-23</span>
+          <span class="t">Verbo HTTP no permitido</span>
+          <span class="tag cat">Buenas practicas REST</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-23.png" alt="CP-23" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-24</span>
+          <span class="t">Content-Type y tiempo de respuesta</span>
+          <span class="tag cat">Buenas practicas REST</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-24.png" alt="CP-24" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-25</span>
+          <span class="t">IDOR: usuario B intenta borrar una entrada de A</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-25.png" alt="CP-25" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-26</span>
+          <span class="t">Token valido para un usuario inexistente</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-26.png" alt="CP-26" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div><div class="c">
+        <div class="cap">
+          <span class="id">CP-27</span>
+          <span class="t">Token valido para una cuenta no verificada</span>
+          <span class="tag cat">Seguridad</span>
+          <span class="tag pass">PASS</span>
+        </div>
+        <img src="CP-27.png" alt="CP-27" loading="lazy" onclick="window.open(this.src,'_blank')">
+      </div></div>
+  <h2 class="sec">Estado previo a las correcciones</h2>
+       <p class="note">Capturas tomadas antes de aplicar los arreglos. Muestran el defecto real reportado en la matriz.</p>
+       <div class="grid"><div class="c">
+             <div class="cap">
+               <span class="id">CP-12</span>
+               <span class="t">JSON malformado en el cuerpo</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">fallo de validación</span>
+             </div>
+             <img src="antes/CP-12.png" alt="CP-12 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-14</span>
+               <span class="t">Sena inexistente en el diccionario</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">400 ≠ 404</span>
+             </div>
+             <img src="antes/CP-14.png" alt="CP-14 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-17</span>
+               <span class="t">Endpoint protegido sin token</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">403 ≠ 401</span>
+             </div>
+             <img src="antes/CP-17.png" alt="CP-17 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-18</span>
+               <span class="t">Token manipulado</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">403 ≠ 401</span>
+             </div>
+             <img src="antes/CP-18.png" alt="CP-18 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-19</span>
+               <span class="t">Token expirado</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">403 ≠ 401</span>
+             </div>
+             <img src="antes/CP-19.png" alt="CP-19 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-22</span>
+               <span class="t">Preflight CORS del navegador</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">403 ≠ 200</span>
+             </div>
+             <img src="antes/CP-22.png" alt="CP-22 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-26</span>
+               <span class="t">Token valido para un usuario inexistente</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">403 ≠ 401</span>
+             </div>
+             <img src="antes/CP-26.png" alt="CP-26 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div><div class="c">
+             <div class="cap">
+               <span class="id">CP-27</span>
+               <span class="t">Token valido para una cuenta no verificada</span>
+               <span class="tag cat">antes</span>
+               <span class="tag fail">200 ≠ 401</span>
+             </div>
+             <img src="antes/CP-27.png" alt="CP-27 antes" loading="lazy" onclick="window.open(this.src,'_blank')">
+           </div></div>
+  <footer>Haz clic en cualquier captura para abrirla en tamaño completo.</footer>
+</div></body></html>

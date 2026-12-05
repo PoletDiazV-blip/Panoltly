@@ -1,0 +1,1156 @@
+{
+  "generatedAt": "2026-12-05T12:21:15.592Z",
+  "baseUrl": "http://localhost:8080",
+  "profile": "qa",
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "CP-01",
+      "category": "Funcional",
+      "title": "Bienvenida y health check del servicio",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 4,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 4
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.app",
+          "passed": true,
+          "expected": "\"Panoltli API\"",
+          "actual": "\"Panoltli API\""
+        },
+        {
+          "label": "JSON $.status",
+          "passed": true,
+          "expected": "\"ONLINE\"",
+          "actual": "\"ONLINE\""
+        },
+        {
+          "label": "JSON $.message",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"Bienvenido a la API de Panoltli. El servicio está corriendo correctamente.\""
+        },
+        {
+          "label": "JSON $.timestamp",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"2026-12-05T06:21:16.1228539\""
+        }
+      ],
+      "image": "CP-01.png"
+    },
+    {
+      "id": "CP-02",
+      "category": "Funcional",
+      "title": "Inicio de sesion con credenciales validas",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 159,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 159
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.token",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJxYS51c2VyQHBhbm9sdGxpLnRlc3QiLCJpYXQiOjE3OTY0NzMyNzcsImV4cCI6MTc5NjU1OTY3N30.yutepu6sw72Kj2GNqU5-7yDMS4xLp_4O-VYv9iCBTIkkNt8YbtzSXpJtGoblbKPz\""
+        },
+        {
+          "label": "JSON $.email",
+          "passed": true,
+          "expected": "\"qa.user@panoltli.test\"",
+          "actual": "\"qa.user@panoltli.test\""
+        },
+        {
+          "label": "JSON $.name",
+          "passed": true,
+          "expected": "\"Usuario QA\"",
+          "actual": "\"Usuario QA\""
+        }
+      ],
+      "image": "CP-02.png"
+    },
+    {
+      "id": "CP-03",
+      "category": "Funcional",
+      "title": "Consulta del perfil propio autenticado",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 30,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 30
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.id",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"8cf18de8-9472-4404-82dd-ef816eaf1ca8\""
+        },
+        {
+          "label": "JSON $.email",
+          "passed": true,
+          "expected": "\"qa.user@panoltli.test\"",
+          "actual": "\"qa.user@panoltli.test\""
+        },
+        {
+          "label": "JSON $.name",
+          "passed": true,
+          "expected": "\"Usuario QA\"",
+          "actual": "\"Usuario QA\""
+        }
+      ],
+      "image": "CP-03.png"
+    },
+    {
+      "id": "CP-04",
+      "category": "Funcional",
+      "title": "Listado del diccionario de senas",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 28,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 28
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $",
+          "passed": true,
+          "expected": "arreglo",
+          "actual": "[{\"id\":\"98eab9ea-7d01-4c27-876d-4976306bd6f6\",\"word\":\"Hola\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/hola.mp4\"},{\"id\":\"42227d08-730e-46f9-b9d1-200fcdadec37\",\"word\":\"Gracias\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/gracias.mp4\"},{\"id\":\"94b3ec5f-7315-436b-aa6a-41df508097e4\",\"word\":\"Adios\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/adios.mp4\"},{\"id\":\"e48214a6-643d-430d-8718-9bc6314589ea\",\"word\":\"A\",\"category\":\"ALFABETO\",\"videoUrl\":\"https://example.com/a.mp4\"}]"
+        },
+        {
+          "label": "JSON $",
+          "passed": true,
+          "expected": "longitud >= 4",
+          "actual": "[{\"id\":\"98eab9ea-7d01-4c27-876d-4976306bd6f6\",\"word\":\"Hola\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/hola.mp4\"},{\"id\":\"42227d08-730e-46f9-b9d1-200fcdadec37\",\"word\":\"Gracias\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/gracias.mp4\"},{\"id\":\"94b3ec5f-7315-436b-aa6a-41df508097e4\",\"word\":\"Adios\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/adios.mp4\"},{\"id\":\"e48214a6-643d-430d-8718-9bc6314589ea\",\"word\":\"A\",\"category\":\"ALFABETO\",\"videoUrl\":\"https://example.com/a.mp4\"}]"
+        },
+        {
+          "label": "JSON $[0].id",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"98eab9ea-7d01-4c27-876d-4976306bd6f6\""
+        },
+        {
+          "label": "JSON $[0].word",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"Hola\""
+        },
+        {
+          "label": "JSON $[0].category",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"SALUDOS\""
+        }
+      ],
+      "image": "CP-04.png"
+    },
+    {
+      "id": "CP-05",
+      "category": "Funcional",
+      "title": "Guardar una traduccion en el historial",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "ms": 31,
+      "runs": [
+        {
+          "status": 201,
+          "ms": 31
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 201",
+          "passed": true,
+          "expected": "201",
+          "actual": "201"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.id",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"89c7ab7b-c1cc-4f01-ba17-ce23ff3f2493\""
+        },
+        {
+          "label": "JSON $.status",
+          "passed": true,
+          "expected": "\"SUCCESS\"",
+          "actual": "\"SUCCESS\""
+        },
+        {
+          "label": "JSON $.userId",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"8cf18de8-9472-4404-82dd-ef816eaf1ca8\""
+        },
+        {
+          "label": "JSON $.createdAt",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"2026-12-05T06:21:18.0853005-06:00\""
+        }
+      ],
+      "image": "CP-05.png"
+    },
+    {
+      "id": "CP-06",
+      "category": "Funcional",
+      "title": "Consultar mi historial paginado",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 99,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 99
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.content",
+          "passed": true,
+          "expected": "arreglo",
+          "actual": "[{\"id\":\"89c7ab7b-c1cc-4f01-ba17-ce23ff3f2493\",\"userId\":\"8cf18de8-9472-4404-82dd-ef816eaf1ca8\",\"inputText\":\"Hola\",\"translatedOutput\":\"Hola\",\"status\":\"SUCCESS\",\"createdAt\":\"2026-12-05T06:21:18.085301-06:00\"}]"
+        },
+        {
+          "label": "JSON $.totalElements",
+          "passed": true,
+          "expected": ">= 1",
+          "actual": "1"
+        },
+        {
+          "label": "JSON $.content[0].id",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"89c7ab7b-c1cc-4f01-ba17-ce23ff3f2493\""
+        }
+      ],
+      "image": "CP-06.png"
+    },
+    {
+      "id": "CP-07",
+      "category": "Funcional",
+      "title": "Eliminar una entrada del historial",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "ms": 49,
+      "runs": [
+        {
+          "status": 204,
+          "ms": 49
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 204",
+          "passed": true,
+          "expected": "204",
+          "actual": "204"
+        },
+        {
+          "label": "Cuerpo de respuesta vacío",
+          "passed": true,
+          "expected": "vacío",
+          "actual": "vacío"
+        }
+      ],
+      "image": "CP-07.png"
+    },
+    {
+      "id": "CP-08",
+      "category": "Validacion",
+      "title": "Registro con correo invalido y password corta",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 35,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 35
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.messages.email",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"Debe ser un correo válido\""
+        },
+        {
+          "label": "JSON $.messages.password",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"La contraseña debe tener entre 6 y 72 caracteres\""
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-08.png"
+    },
+    {
+      "id": "CP-09",
+      "category": "Validacion",
+      "title": "Login sin password",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 9,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 9
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.messages.password",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"La contraseña es obligatoria\""
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-09.png"
+    },
+    {
+      "id": "CP-10",
+      "category": "Validacion",
+      "title": "Historial con texto vacio y salida demasiado larga",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 15,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 15
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.messages.inputText",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"El texto de entrada es requerido\""
+        },
+        {
+          "label": "JSON $.messages.translatedOutput",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"La salida traducida no puede superar los 1000 caracteres\""
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-10.png"
+    },
+    {
+      "id": "CP-11",
+      "category": "Validacion",
+      "title": "Paginacion fuera de rango",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 17,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 17
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.messages.page",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"La página no puede ser negativa\""
+        },
+        {
+          "label": "JSON $.messages.size",
+          "passed": true,
+          "expected": "existe",
+          "actual": "\"El tamaño de página no puede superar 100\""
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-11.png"
+    },
+    {
+      "id": "CP-12",
+      "category": "Validacion",
+      "title": "JSON malformado en el cuerpo",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 15,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 15
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-12.png"
+    },
+    {
+      "id": "CP-13",
+      "category": "Logica de negocio",
+      "title": "Registro duplicado de correo",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "ms": 14,
+      "runs": [
+        {
+          "status": 400,
+          "ms": 14
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 400",
+          "passed": true,
+          "expected": "400",
+          "actual": "400"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Cuerpo contiene \"ya se encuentra registrado\"",
+          "passed": true,
+          "expected": "todas las cadenas",
+          "actual": "todas presentes"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-13.png"
+    },
+    {
+      "id": "CP-14",
+      "category": "Logica de negocio",
+      "title": "Sena inexistente en el diccionario",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "ms": 17,
+      "runs": [
+        {
+          "status": 404,
+          "ms": 17
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 404",
+          "passed": true,
+          "expected": "404",
+          "actual": "404"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-14.png"
+    },
+    {
+      "id": "CP-15",
+      "category": "Logica de negocio",
+      "title": "Eliminar una entrada de historial inexistente",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "ms": 32,
+      "runs": [
+        {
+          "status": 404,
+          "ms": 32
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 404",
+          "passed": true,
+          "expected": "404",
+          "actual": "404"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-15.png"
+    },
+    {
+      "id": "CP-16",
+      "category": "Logica de negocio",
+      "title": "Perfil de usuario inexistente",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "ms": 18,
+      "runs": [
+        {
+          "status": 404,
+          "ms": 18
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 404",
+          "passed": true,
+          "expected": "404",
+          "actual": "404"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-16.png"
+    },
+    {
+      "id": "CP-17",
+      "category": "Seguridad",
+      "title": "Endpoint protegido sin token",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "ms": 4,
+      "runs": [
+        {
+          "status": 401,
+          "ms": 4
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": true,
+          "expected": "401",
+          "actual": "401"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json;charset=UTF-8"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-17.png"
+    },
+    {
+      "id": "CP-18",
+      "category": "Seguridad",
+      "title": "Token manipulado",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "ms": 7,
+      "runs": [
+        {
+          "status": 401,
+          "ms": 7
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": true,
+          "expected": "401",
+          "actual": "401"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json;charset=UTF-8"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-18.png"
+    },
+    {
+      "id": "CP-19",
+      "category": "Seguridad",
+      "title": "Token expirado",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "ms": 13,
+      "runs": [
+        {
+          "status": 401,
+          "ms": 13
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": true,
+          "expected": "401",
+          "actual": "401"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json;charset=UTF-8"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-19.png"
+    },
+    {
+      "id": "CP-20",
+      "category": "Seguridad",
+      "title": "Intento de inyeccion SQL en busqueda",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 29,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 29
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $",
+          "passed": true,
+          "expected": "arreglo",
+          "actual": "[]"
+        },
+        {
+          "label": "JSON $",
+          "passed": true,
+          "expected": "longitud <= 0",
+          "actual": "[]"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-20.png"
+    },
+    {
+      "id": "CP-21",
+      "category": "Seguridad",
+      "title": "Contenido con etiquetas script",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "ms": 24,
+      "runs": [
+        {
+          "status": 201,
+          "ms": 24
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 201",
+          "passed": true,
+          "expected": "201",
+          "actual": "201"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $.inputText",
+          "passed": true,
+          "expected": "\"<script>alert('XSS')</script>\"",
+          "actual": "\"<script>alert('XSS')</script>\""
+        },
+        {
+          "label": "JSON $.status",
+          "passed": true,
+          "expected": "\"SUCCESS\"",
+          "actual": "\"SUCCESS\""
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-21.png"
+    },
+    {
+      "id": "CP-22",
+      "category": "Buenas practicas REST",
+      "title": "Preflight CORS del navegador",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 6,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 6
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header access-control-allow-origin presente",
+          "passed": true,
+          "expected": "presente",
+          "actual": "http://localhost:5173"
+        }
+      ],
+      "image": "CP-22.png"
+    },
+    {
+      "id": "CP-23",
+      "category": "Buenas practicas REST",
+      "title": "Verbo HTTP no permitido",
+      "expectedStatus": 405,
+      "actualStatus": 405,
+      "ms": 11,
+      "runs": [
+        {
+          "status": 405,
+          "ms": 11
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 405",
+          "passed": true,
+          "expected": "405",
+          "actual": "405"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-23.png"
+    },
+    {
+      "id": "CP-24",
+      "category": "Buenas practicas REST",
+      "title": "Content-Type y tiempo de respuesta",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "ms": 12,
+      "runs": [
+        {
+          "status": 200,
+          "ms": 14
+        },
+        {
+          "status": 200,
+          "ms": 13
+        },
+        {
+          "status": 200,
+          "ms": 11
+        },
+        {
+          "status": 200,
+          "ms": 11
+        },
+        {
+          "status": 200,
+          "ms": 12
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 200",
+          "passed": true,
+          "expected": "200",
+          "actual": "200"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "JSON $",
+          "passed": true,
+          "expected": "arreglo",
+          "actual": "[{\"id\":\"98eab9ea-7d01-4c27-876d-4976306bd6f6\",\"word\":\"Hola\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/hola.mp4\"},{\"id\":\"42227d08-730e-46f9-b9d1-200fcdadec37\",\"word\":\"Gracias\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/gracias.mp4\"},{\"id\":\"94b3ec5f-7315-436b-aa6a-41df508097e4\",\"word\":\"Adios\",\"category\":\"SALUDOS\",\"videoUrl\":\"https://example.com/adios.mp4\"},{\"id\":\"e48214a6-643d-430d-8718-9bc6314589ea\",\"word\":\"A\",\"category\":\"ALFABETO\",\"videoUrl\":\"https://example.com/a.mp4\"}]"
+        },
+        {
+          "label": "Tiempo de respuesta <= 2000 ms",
+          "passed": true,
+          "expected": "<= 2000 ms",
+          "actual": "12 ms"
+        }
+      ],
+      "image": "CP-24.png"
+    },
+    {
+      "id": "CP-25",
+      "category": "Seguridad",
+      "title": "IDOR: usuario B intenta borrar una entrada de A",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "ms": 17,
+      "runs": [
+        {
+          "status": 404,
+          "ms": 17
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 404",
+          "passed": true,
+          "expected": "404",
+          "actual": "404"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-25.png"
+    },
+    {
+      "id": "CP-26",
+      "category": "Seguridad",
+      "title": "Token valido para un usuario inexistente",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "ms": 15,
+      "runs": [
+        {
+          "status": 401,
+          "ms": 15
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": true,
+          "expected": "401",
+          "actual": "401"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json;charset=UTF-8"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-26.png"
+    },
+    {
+      "id": "CP-27",
+      "category": "Seguridad",
+      "title": "Token valido para una cuenta no verificada",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "ms": 9,
+      "runs": [
+        {
+          "status": 401,
+          "ms": 9
+        }
+      ],
+      "pass": true,
+      "assertions": [
+        {
+          "label": "Status HTTP 401",
+          "passed": true,
+          "expected": "401",
+          "actual": "401"
+        },
+        {
+          "label": "Header content-type contiene \"application/json\"",
+          "passed": true,
+          "expected": "application/json",
+          "actual": "application/json;charset=UTF-8"
+        },
+        {
+          "label": "Sin fuga de detalles internos",
+          "passed": true,
+          "expected": "ninguna cadena técnica",
+          "actual": "sin coincidencias"
+        }
+      ],
+      "image": "CP-27.png"
+    }
+  ]
+}
