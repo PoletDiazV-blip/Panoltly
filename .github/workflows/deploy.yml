@@ -1,0 +1,102 @@
+name: CI/CD - Panoltli Backend
+
+on:
+  push:
+    branches: [main, ci/cd-pipeline]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '21'
+  GRADLE_OPTS: '-Dorg.gradle.daemon=false'
+
+jobs:
+  ci:
+    name: CI - Build, test y empaquetado
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout del codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21 (temurin) con cache de Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Dar permisos de ejecucion al wrapper
+        run: chmod +x gradlew
+
+      - name: Ejecutar pruebas unitarias y de contexto
+        run: ./gradlew --no-daemon clean test
+
+      - name: Compilar artefacto (JAR)
+        run: ./gradlew --no-daemon bootJar
+
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panoltli-test-results
+          path: build/reports/tests/test
+          retention-days: 7
+
+      - name: Publicar artefacto del backend
+        uses: actions/upload-artifact@v4
+        with:
+          name: panoltli-backend-jar
+          path: build/libs/*.jar
+          retention-days: 7
+
+  deploy:
+    name: CD - Despliegue en Railway
+    needs: ci
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' &&
+      vars.RAILWAY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node para Railway CLI
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Desplegar en Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -euo pipefail
+          railway up --ci --service "${{ vars.RAILWAY_SERVICE }}" --environment "${{ vars.RAILWAY_ENVIRONMENT }}"
+
+      - name: Verificar servicio activo
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 40); do
+            if curl -fsS "$API_BASE_URL/v3/api-docs" > /dev/null; then
+              echo "Servicio activo (HTTP 200)"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "El servicio no respondio tras el despliegue"
+          exit 1
