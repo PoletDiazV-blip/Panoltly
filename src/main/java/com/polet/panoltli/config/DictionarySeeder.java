@@ -14,13 +14,12 @@ import java.util.List;
  *
  * IMPORTANTE — VALORES INICIALES DE ARRANQUE: los movement_vectors de abajo
  * son valores iniciales diferenciados por seña para que el traductor pueda
- * arrancar y distinguirlas. NO son mediciones reales: cada seña se calibra
- * capturándola una vez con la cámara y guardando sus características reales
- * (paso futuro, no implementado aquí). Mientras no se calibren, señas
- * parecidas pueden confundirse entre sí; el umbral de coincidencia está en
- * MotionService.MATCH_THRESHOLD.
+ * arrancar. NO son mediciones reales: cada seña debe calibrarse una vez con
+ * la cámara. Para eso el WebSocket acepta el comando de texto
+ * {"command":"calibrate","word":"Hola"} seguido de >= 10 frames; el backend
+ * promedia las características y actualiza esta fila.
  *
- * FORMATO DE movement_vectors (ver MotionService para el detalle):
+ * FORMATO DE movement_vectors:
  * {"areaRel":0.14,"aspect":0.90,"centroidX":0.50,"centroidY":0.45,"score":0.18,"contours":1}
  */
 @Component

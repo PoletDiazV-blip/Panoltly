@@ -46,5 +46,7 @@ public class DictionaryEntity {
     public String getMovementVectors() { return movementVectors; }
     public void setMovementVectors(String movementVectors) { this.movementVectors = movementVectors; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(OffsetDateTime updatedAt) { this.updatedAt = updatedAt; }
 }
