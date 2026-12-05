@@ -14,7 +14,13 @@ import org.springframework.test.context.TestPropertySource;
         "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
         "spring.jpa.properties.hibernate.hbm2ddl.create_namespaces=true",
         "jwt.secret=9a4f2c8d3b7a1e6f5c8a9d2b3f4e1a6c8d3b7a1e6f5c8a9d2b3f4e1a6c8d3b7a",
-        "spring.mail.host=smtp.test.com"
+        "jwt.expiration=86400000",
+        "spring.mail.host=localhost",
+        "spring.mail.port=1025",
+        "spring.mail.username=dummy",
+        "spring.mail.password=dummy",
+        "app.brevo.from-email=test@example.com",
+        "google.client-id=dummy.apps.googleusercontent.com"
 })
 class PanoltliApplicationTests {
 
