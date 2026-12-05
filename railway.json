@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://railway.com/railway.schema.json",
   "deploy": {
     "startCommand": "java -Dserver.port=$PORT -jar build/libs/panoltli-0.0.1-SNAPSHOT.jar",
