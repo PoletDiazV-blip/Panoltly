@@ -53,7 +53,7 @@ public class TranslationHistoryController {
                     content = @Content(schema = @Schema(implementation = TranslationHistoryResponseDto.class))),
             @ApiResponse(responseCode = "400", description = "Datos inválidos",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @PostMapping
@@ -72,7 +72,7 @@ public class TranslationHistoryController {
             @ApiResponse(responseCode = "200", description = "Página de historial del usuario"),
             @ApiResponse(responseCode = "400", description = "Parámetros de paginación inválidos",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @GetMapping("/me")
@@ -93,7 +93,7 @@ public class TranslationHistoryController {
             @ApiResponse(responseCode = "204", description = "Entrada eliminada"),
             @ApiResponse(responseCode = "404", description = "La entrada no existe o no pertenece al usuario",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @DeleteMapping("/{entryId}")

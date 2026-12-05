@@ -39,7 +39,7 @@ public class DictionaryController {
             @ApiResponse(responseCode = "200", description = "Listado de señas",
                     content = @Content(array = @ArraySchema(
                             schema = @Schema(implementation = DictionaryResponseDto.class)))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @GetMapping
@@ -57,9 +57,9 @@ public class DictionaryController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Seña encontrada",
                     content = @Content(schema = @Schema(implementation = DictionaryResponseDto.class))),
-            @ApiResponse(responseCode = "400", description = "Seña no encontrada",
+            @ApiResponse(responseCode = "404", description = "Seña no encontrada",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @GetMapping("/{id}")

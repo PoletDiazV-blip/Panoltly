@@ -44,7 +44,7 @@ public class UserController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Perfil del usuario",
                     content = @Content(schema = @Schema(implementation = UserProfileResponseDto.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @GetMapping("/me")
@@ -60,7 +60,7 @@ public class UserController {
             @ApiResponse(responseCode = "204", description = "Contraseña actualizada"),
             @ApiResponse(responseCode = "400", description = "Contraseña actual incorrecta o nueva inválida",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @PostMapping("/me/password")
@@ -81,7 +81,7 @@ public class UserController {
                     content = @Content(schema = @Schema(implementation = UserProfileResponseDto.class))),
             @ApiResponse(responseCode = "404", description = "Usuario no encontrado",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class))),
-            @ApiResponse(responseCode = "403", description = "JWT ausente o inválido",
+            @ApiResponse(responseCode = "401", description = "JWT ausente o inválido",
                     content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
     })
     @GetMapping("/{id}/profile")

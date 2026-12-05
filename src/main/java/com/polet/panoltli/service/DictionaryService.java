@@ -2,6 +2,7 @@ package com.polet.panoltli.service;
 
 import com.polet.panoltli.dto.DictionaryResponseDto;
 import com.polet.panoltli.entity.DictionaryEntity;
+import com.polet.panoltli.exception.ResourceNotFoundException;
 import com.polet.panoltli.repository.DictionaryRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,7 +39,7 @@ public class DictionaryService {
 
     public DictionaryResponseDto getTermById(UUID id) {
         DictionaryEntity entity = dictionaryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Seña no encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Seña no encontrada"));
         return mapToDto(entity);
     }
 
