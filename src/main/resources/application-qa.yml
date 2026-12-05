@@ -1,0 +1,43 @@
+# Perfil local de pruebas QA: H2 en memoria, datos sembrados y correo deshabilitado.
+# No se usa en produccion. Activar con: --spring.profiles.active=qa
+spring:
+  datasource:
+    url: jdbc:h2:mem:panoltliqa;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        hbm2ddl:
+          create_namespaces: true
+  mail:
+    host: localhost
+    port: 1025
+    username: qa
+    password: qa
+
+jwt:
+  secret: qa-panoltli-secret-key-2026-for-local-tests-only-32b
+  expiration: 86400000
+
+app:
+  brevo:
+    from-email: qa@panoltli.test
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
+
+google:
+  client-id: qa.apps.googleusercontent.com
+
+server:
+  port: ${QA_PORT:8080}
+
+logging:
+  level:
+    com.polet.panoltli: INFO
+    org.hibernate.SQL: WARN

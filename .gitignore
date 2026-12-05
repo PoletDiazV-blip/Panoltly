@@ -54,3 +54,10 @@ out/
 # IDE
 .idea/
 *.iml
+
+# Automatizacion QA local
+node_modules/
+docs/testing/.env.qa
+docs/testing/.tmp/
+playwright-report/
+test-results/

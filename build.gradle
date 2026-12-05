@@ -51,6 +51,10 @@ dependencies {
     // Driver de Base de Datos (PostgreSQL para Supabase)
     runtimeOnly 'org.postgresql:postgresql'
 
+    // Base de datos en memoria para el perfil local de pruebas QA.
+    // developmentOnly la incluye en bootRun pero la excluye del JAR de produccion.
+    developmentOnly 'com.h2database:h2'
+
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'

@@ -1,0 +1,16 @@
+{
+  "name": "panoltli-backend-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatizacion de evidencias QA para la API Panoltli",
+  "scripts": {
+    "qa:evidence": "node docs/testing/scripts/tomar-capturas.js",
+    "qa:evidence:before": "node docs/testing/scripts/tomar-capturas.js --out docs/testing/evidencias/antes --allow-failures --no-gallery",
+    "qa:newman": "newman run docs/postman/Panoltli-qa-smoke.postman_collection.json -e docs/postman/Panoltli-qa.postman_environment.json --reporters cli,json --reporter-json-export docs/testing/evidencias/newman-report.json"
+  },
+  "devDependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "newman": "^6.2.1",
+    "playwright": "^1.49.0"
+  }
+}
