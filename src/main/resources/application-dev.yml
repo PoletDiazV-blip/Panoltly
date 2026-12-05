@@ -1,0 +1,8 @@
+# Perfil de desarrollo: activar con --spring.profiles.active=dev
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.polet.panoltli: DEBUG

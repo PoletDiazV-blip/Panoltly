@@ -26,6 +26,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-mail'
 
+    // Documentación OpenAPI 3.0 + Swagger UI (Práctica U4)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
     // WebSocket para el Traductor (Visión Artificial)
     implementation 'org.springframework.boot:spring-boot-starter-websocket'
 

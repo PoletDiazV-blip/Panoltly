@@ -1,0 +1,11 @@
+# Perfil de producción: activar con --spring.profiles.active=prod
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.polet.panoltli: INFO
+
+server:
+  port: ${PORT:8080}

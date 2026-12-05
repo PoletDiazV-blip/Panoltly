@@ -33,7 +33,18 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         // Añadido /ws/** para permitir el WebSocket del Traductor
-                        .requestMatchers("/", "/api/auth/**", "/api/v1/auth/**", "/ws/**").permitAll()
+                        // + endpoints públicos de documentación OpenAPI/Swagger UI
+                        .requestMatchers(
+                                "/",
+                                "/api/auth/**",
+                                "/api/v1/auth/**",
+                                "/ws/**",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs.yaml",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

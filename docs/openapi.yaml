@@ -1,0 +1,891 @@
+openapi: 3.0.1
+info:
+  title: Panoltli API
+  description: |
+    API REST de Panoltli, traductor de Lengua de Señas Mexicana (LSM).
+
+    - Autenticación por JWT (Bearer) obtenido en `POST /api/v1/auth/login`.
+    - El traductor en tiempo real usa WebSocket (`ws://<host>:8080/ws/frames`)
+      y no forma parte de este contrato REST.
+  contact:
+    name: Equipo Panoltli
+    email: soporte@panoltli.com
+  license:
+    name: Uso académico
+  version: 1.0.0
+servers:
+- url: http://localhost:8080
+  description: Desarrollo local
+- url: https://panoltli-api.onrender.com
+  description: Producción (ajustar URL)
+tags:
+- name: Diccionario
+  description: Catálogo de señas de Lengua de Señas Mexicana
+- name: Usuarios
+  description: Perfil y contraseña del usuario autenticado
+- name: Autenticación
+  description: "Registro, verificación OTP, inicio de sesión, recuperación de contraseñ\
+    a y Google Sign-In"
+- name: Historial
+  description: Historial de traducciones del usuario autenticado
+- name: Sistema
+  description: Estado y bienvenida de la API
+paths:
+  /api/v1/users/me/password:
+    post:
+      tags:
+      - Usuarios
+      summary: Cambiar mi contraseña
+      description: Verifica la contraseña actual y guarda la nueva.
+      operationId: changePassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordRequest"
+        required: true
+      responses:
+        "400":
+          description: Contraseña actual incorrecta o nueva inválida
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "204":
+          description: Contraseña actualizada
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/history:
+    post:
+      tags:
+      - Historial
+      summary: Guardar una traducción en el historial
+      operationId: saveTranslation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranslationHistoryRequest"
+        required: true
+      responses:
+        "201":
+          description: Entrada creada
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/TranslationHistoryResponse"
+        "400":
+          description: Datos inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/auth/verify-otp:
+    post:
+      tags:
+      - Autenticación
+      summary: Verificar OTP
+      description: Valida el código OTP y devuelve el JWT de acceso.
+      operationId: verifyOtp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyOtpRequest"
+        required: true
+      responses:
+        "200":
+          description: Cuenta verificada; JWT emitido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          description: "OTP inválido, expirado o usuario no encontrado"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+  /api/v1/auth/reset-password:
+    post:
+      tags:
+      - Autenticación
+      summary: Restablecer contraseña
+      description: Valida el OTP y cambia la contraseña. El código queda invalidado.
+      operationId: resetPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResetPasswordRequest"
+        required: true
+      responses:
+        "200":
+          description: Contraseña actualizada
+          content:
+            text/plain:
+              schema:
+                type: string
+        "400":
+          description: OTP incorrecto o expirado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+  /api/v1/auth/resend-otp:
+    post:
+      tags:
+      - Autenticación
+      summary: Reenviar OTP de verificación
+      description: Reenvía el código de verificación a una cuenta registrada aún no
+        verificada.
+      operationId: resendOtp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ForgotPasswordRequest"
+        required: true
+      responses:
+        "400":
+          description: Usuario no encontrado o ya verificado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: OTP reenviado
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/auth/register:
+    post:
+      tags:
+      - Autenticación
+      summary: Registrar usuario
+      description: Crea la cuenta y envía un código OTP de 6 dígitos al correo indicado.
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+        required: true
+      responses:
+        "400":
+          description: Datos inválidos o correo ya registrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Registro exitoso; OTP enviado
+          content:
+            text/plain:
+              schema:
+                type: string
+        "500":
+          description: Error al enviar el correo
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+  /api/v1/auth/login:
+    post:
+      tags:
+      - Autenticación
+      summary: Iniciar sesión
+      description: Autentica con correo y contraseña y devuelve el JWT.
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+        required: true
+      responses:
+        "400":
+          description: Credenciales inválidas o cuenta no verificada
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Login correcto
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+  /api/v1/auth/google:
+    post:
+      tags:
+      - Autenticación
+      summary: Iniciar sesión con Google
+      description: "Valida el ID token de Google, registra al usuario si no existe\
+        \ y devuelve el JWT."
+      operationId: authenticateWithGoogle
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoogleAuthRequest"
+        required: true
+      responses:
+        "401":
+          description: Token de Google no verificable
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "400":
+          description: idToken ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Autenticación correcta
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+  /api/v1/auth/forgot-password:
+    post:
+      tags:
+      - Autenticación
+      summary: Solicitar recuperación de contraseña
+      description: Envía un OTP al correo si está registrado. Respuesta genérica para
+        no revelar cuentas.
+      operationId: forgotPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ForgotPasswordRequest"
+        required: true
+      responses:
+        "400":
+          description: Correo inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Solicitud procesada
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/users/{id}/profile:
+    get:
+      tags:
+      - Usuarios
+      summary: Obtener el perfil de un usuario por ID
+      operationId: getUserProfile
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "404":
+          description: Usuario no encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Perfil encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserProfileResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/users/me:
+    get:
+      tags:
+      - Usuarios
+      summary: Obtener mi perfil
+      operationId: getMyProfile
+      responses:
+        "200":
+          description: Perfil del usuario
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserProfileResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/history/me:
+    get:
+      tags:
+      - Historial
+      summary: Consultar mi historial paginado
+      description: Devuelve el historial del usuario autenticado ordenado por fecha
+        de creación.
+      operationId: getMyHistory
+      parameters:
+      - name: pageRequest
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/HistoryPageRequest"
+      responses:
+        "400":
+          description: Parámetros de paginación inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "200":
+          description: Página de historial del usuario
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageTranslationHistoryResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/dictionary:
+    get:
+      tags:
+      - Diccionario
+      summary: Listar señas
+      description: Devuelve todas las señas o filtra por palabra/categoría cuando
+        se envía 'search'.
+      operationId: getAllTerms
+      parameters:
+      - name: search
+        in: query
+        description: Texto a buscar en palabra o categoría
+        required: false
+        schema:
+          type: string
+        example: saludos
+      responses:
+        "200":
+          description: Listado de señas
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DictionaryResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/dictionary/{id}:
+    get:
+      tags:
+      - Diccionario
+      summary: Obtener una seña por ID
+      operationId: getTermById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "200":
+          description: Seña encontrada
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/DictionaryResponse"
+        "400":
+          description: Seña no encontrada
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/:
+    get:
+      tags:
+      - Sistema
+      summary: Bienvenida / health check
+      description: Verifica que el servicio esté en línea.
+      operationId: bienvenida
+      responses:
+        "200":
+          description: Servicio en línea
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/WelcomeResponse"
+      security:
+      - bearerAuth: []
+  /api/v1/history/{entryId}:
+    delete:
+      tags:
+      - Historial
+      summary: Eliminar una entrada del historial
+      operationId: deleteHistoryEntry
+      parameters:
+      - name: entryId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "404":
+          description: La entrada no existe o no pertenece al usuario
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+        "204":
+          description: Entrada eliminada
+        "403":
+          description: JWT ausente o inválido
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CustomErrorResponse"
+      security:
+      - bearerAuth: []
+components:
+  schemas:
+    ChangePasswordRequest:
+      required:
+      - currentPassword
+      - newPassword
+      type: object
+      properties:
+        currentPassword:
+          type: string
+          description: Contraseña actual
+          example: Secreta123
+        newPassword:
+          maxLength: 72
+          minLength: 8
+          type: string
+          description: Nueva contraseña
+          example: NuevaSecreta123
+      description: Cambio de contraseña del usuario autenticado
+    CustomErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          description: Momento en que ocurrió el error
+          format: date-time
+        status:
+          type: integer
+          description: Código HTTP del error
+          format: int32
+          example: 400
+        error:
+          type: string
+          description: Tipo o categoría del error
+          example: Solicitud incorrecta
+        message:
+          type: string
+          description: Mensaje descriptivo del error
+          example: El correo es obligatorio
+        messages:
+          type: object
+          additionalProperties:
+            type: string
+            description: Errores de validación por campo (solo en 400 de validación)
+            example: "{\"email\":\"Debe ser un correo válido\"}"
+          description: Errores de validación por campo (solo en 400 de validación)
+          example:
+            email: Debe ser un correo válido
+      description: Estructura estándar de error de la API (4xx y 5xx)
+    TranslationHistoryRequest:
+      required:
+      - inputText
+      - translatedOutput
+      type: object
+      properties:
+        inputText:
+          maxLength: 500
+          minLength: 0
+          type: string
+          description: Texto de entrada (seña reconocida)
+          example: Hola
+        translatedOutput:
+          maxLength: 1000
+          minLength: 0
+          type: string
+          description: Salida traducida
+          example: Hola
+      description: Datos para guardar una traducción
+    TranslationHistoryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identificador de la entrada
+          format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        userId:
+          type: string
+          description: Usuario propietario
+          format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        inputText:
+          type: string
+          description: Texto de entrada
+          example: Hola
+        translatedOutput:
+          type: string
+          description: Salida traducida
+          example: Hola
+        status:
+          type: string
+          description: Estado de la traducción
+          example: SUCCESS
+        createdAt:
+          type: string
+          description: Fecha de creación
+          format: date-time
+          example: 2026-12-04T12:30:00-06:00
+      description: Entrada del historial de traducciones
+    VerifyOtpRequest:
+      required:
+      - email
+      - otp
+      type: object
+      properties:
+        email:
+          type: string
+          description: Correo electrónico registrado
+          example: ana@example.com
+        otp:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Código OTP de 6 dígitos
+          example: "123456"
+      description: Verificación de cuenta con código OTP
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Token JWT de acceso
+          example: eyJhbGciOiJIUzI1NiJ9...
+        name:
+          type: string
+          description: Nombre del usuario
+          example: Ana López
+        email:
+          type: string
+          description: Correo del usuario
+          example: ana@example.com
+      description: JWT y datos del usuario autenticado
+    ResetPasswordRequest:
+      required:
+      - email
+      - newPassword
+      - otp
+      type: object
+      properties:
+        email:
+          maxLength: 150
+          minLength: 0
+          type: string
+          description: Correo electrónico registrado
+          example: ana@example.com
+        otp:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Código OTP de 6 dígitos
+          example: "123456"
+        newPassword:
+          maxLength: 72
+          minLength: 8
+          type: string
+          description: Nueva contraseña
+          example: NuevaSecreta123
+      description: Restablecimiento de contraseña con OTP
+    ForgotPasswordRequest:
+      required:
+      - email
+      type: object
+      properties:
+        email:
+          maxLength: 150
+          minLength: 0
+          type: string
+          description: Correo electrónico registrado
+          example: ana@example.com
+      description: Solicitud de código de recuperación
+    RegisterRequest:
+      required:
+      - email
+      - name
+      - password
+      type: object
+      properties:
+        name:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: Nombre completo del usuario
+          example: Ana López
+        email:
+          maxLength: 150
+          minLength: 0
+          type: string
+          description: Correo electrónico del usuario
+          example: ana@example.com
+        password:
+          maxLength: 72
+          minLength: 6
+          type: string
+          description: Contraseña (mínimo 6 caracteres)
+          example: Secreta123
+      description: Datos para registrar una cuenta nueva
+    LoginRequest:
+      required:
+      - email
+      - password
+      type: object
+      properties:
+        email:
+          maxLength: 150
+          minLength: 0
+          type: string
+          description: Correo electrónico registrado
+          example: ana@example.com
+        password:
+          maxLength: 72
+          minLength: 0
+          type: string
+          description: Contraseña de la cuenta
+          example: Secreta123
+      description: Credenciales de inicio de sesión
+    GoogleAuthRequest:
+      required:
+      - idToken
+      type: object
+      properties:
+        idToken:
+          type: string
+          description: ID token emitido por Google Sign-In
+          example: eyJhbGciOiJSUzI1NiIsImtpZCI6...
+      description: Credenciales de Google Sign-In
+    UserProfileResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identificador del usuario
+          format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        name:
+          type: string
+          description: Nombre completo
+          example: Ana López
+        email:
+          type: string
+          description: Correo electrónico
+          example: ana@example.com
+      description: Perfil del usuario
+    HistoryPageRequest:
+      required:
+      - page
+      - size
+      type: object
+      properties:
+        page:
+          minimum: 0
+          type: integer
+          description: Número de página (0-based)
+          format: int32
+          example: 0
+          default: 0
+        size:
+          maximum: 100
+          minimum: 1
+          type: integer
+          description: Tamaño de página
+          format: int32
+          example: 20
+          default: 20
+        sort:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: "Orden en formato campo,dirección"
+          example: "createdAt,desc"
+          default: createdAt
+      description: Parámetros de paginación del historial
+    PageTranslationHistoryResponse:
+      type: object
+      properties:
+        totalPages:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/TranslationHistoryResponse"
+        number:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        sort:
+          type: array
+          items:
+            $ref: "#/components/schemas/SortObject"
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        paged:
+          type: boolean
+        unpaged:
+          type: boolean
+    SortObject:
+      type: object
+      properties:
+        direction:
+          type: string
+        nullHandling:
+          type: string
+        ascending:
+          type: boolean
+        property:
+          type: string
+        ignoreCase:
+          type: boolean
+    DictionaryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identificador de la seña
+          format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        word:
+          type: string
+          description: Palabra o seña
+          example: Hola
+        category:
+          type: string
+          description: Categoría gramatical
+          example: SALUDOS
+          enum:
+          - SALUDOS
+          - ALFABETO
+          - COMUNIDAD
+          - VERBOS
+          - NUMEROS
+          - OTROS
+        videoUrl:
+          type: string
+          description: URL del video demostrativo
+          example: https://ejemplo.com/hola.mp4
+      description: Seña del diccionario
+    WelcomeResponse:
+      type: object
+      properties:
+        app:
+          type: string
+          description: Nombre de la aplicación
+          example: Panoltli API
+        status:
+          type: string
+          description: Estado del servicio
+          example: ONLINE
+          enum:
+          - ONLINE
+          - OFFLINE
+        message:
+          type: string
+          description: Mensaje de bienvenida
+          example: Bienvenido a la API de Panoltli. El servicio está corriendo correctamente.
+        timestamp:
+          type: string
+          description: Marca de tiempo del servidor
+          format: date-time
+      description: Estado y bienvenida de la API
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: Pega el JWT devuelto por /api/v1/auth/login (sin la palabra Bearer).
+      scheme: bearer
+      bearerFormat: JWT
