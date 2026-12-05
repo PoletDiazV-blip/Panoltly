@@ -11,8 +11,10 @@ public class ApiVersioningConfig implements WebMvcConfigurer {
     public void configurePathMatch(PathMatchConfigurer configurer) {
         // Antepone /api/v1 automáticamente solo a los controladores REST del proyecto
         // (excluye a los controladores internos de springdoc/OpenAPI para no moverlos).
+        // HomeController se excluye para mantener el mensaje de bienvenida en "/".
         configurer.addPathPrefix("/api/v1", c ->
                 c.isAnnotationPresent(RestController.class)
-                        && c.getPackage().getName().startsWith("com.polet.panoltli"));
+                        && c.getPackage().getName().startsWith("com.polet.panoltli")
+                        && !c.getSimpleName().equals("HomeController"));
     }
 }
