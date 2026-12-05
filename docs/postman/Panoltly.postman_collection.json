@@ -25,7 +25,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/v1/"
+            "url": "{{baseUrl}}/"
           }
         }
       ]
@@ -81,7 +81,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\"email\":\"ana@example.com\",\"password\":\"Secreta123\"}",
+              "raw": "{\"email\":\"{{qaEmail}}\",\"password\":\"{{qaPassword}}\"}",
               "options": { "raw": { "language": "json" } }
             },
             "url": "{{baseUrl}}/api/v1/auth/login"
